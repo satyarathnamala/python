@@ -300,3 +300,33 @@ with open("order_log.csv", "w", newline="") as f:
     writer.writerow(order_log_entry)
 
 print("Order logged")
+
+### Class examples:
+class Order:
+    def __init__(self, order_id, customer, city):
+        self.order_id = order_id
+        self.customer = customer
+        self.city     = city
+        self.items    = []
+        self.status   = "pending"
+    def add_item(self, name, price, qty):
+        self.items.append({"name": name, "price": price, "qty": qty})
+        return self
+    @property
+    def subtotal(self):
+        return round(sum(i["price"] * i["qty"] for i in self.item), 2)
+
+    @property
+    def total(self):
+        return round(self.subtotal * 1.18, 2)
+
+    def __repr__(self):
+        return f"Order({self.order_id!r}, customer={self.customer!r}, total=${self.total:.2f})"
+
+    def __len__(self):
+        return len(self.items)
+
+o = Order("ORD-1042", "Arjun Kumar", "Bangalore")
+o.add_item("Headphones", 29.99, 2).add_item("Phone Case", 8.49, 1).add_item("Laptop Stand", 34.99, 1)
+print(o)
+print(f"Items: {len(o)}  |  Subtotal: £{o.subtotal}  |  Total (incl. tax): £{o.total}")
