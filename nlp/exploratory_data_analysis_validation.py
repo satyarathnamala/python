@@ -116,4 +116,32 @@ print(sample)
 plt.figure(figsize=(10,5))
 plt.imshow(wordcloud, interpolation='bilinear')
 plt.axis('off')
-plt.show()
+#plt.show()
+
+#### NER Named Entity recoignition
+
+from nltk import word_tokenize, ne_chunk
+from matplotlib import pyplot as plt
+
+from nltk.draw.tree import draw_trees
+nltk.download('maxent_ne_chunker_tab')
+test = "Akash works at Amazon at Seattle, Texas"
+
+tokens = word_tokenize(test)
+tags = pos_tag(tokens)
+
+entities = ne_chunk(tags, binary=True)
+print(entities)
+
+for j in str(entities).split('\n'):
+    if len(j.split('NE')) == 2:
+        print(j.split('NE')[1].split('/')[0].lstrip())
+
+
+##### Text representation #####
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("IMDB-Movie-Data.csv")
+df .head()
+
